@@ -4,55 +4,45 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Star, ArrowRight, Leaf, Award, Truck } from "lucide-react"
 import Image from "next/image"
+import { useEffect, useState } from "react"
+import { getRandomUnsplashPhoto, type UnsplashPhoto } from "../lib/unsplash"
 import Link from "next/link"
 
 const featuredProducts = [
-  {
-    id: 1,
-    name: "Walnut Cutting Board",
-    price: 299,
-    image: "https://images.unsplash.com/photo-1544637985-a70ca2c21a9e?w=400&h=400&fit=crop&auto=format",
-  },
-  {
-    id: 2,
-    name: "Oak Serving Tray",
-    price: 199,
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&auto=format",
-  },
-  {
-    id: 3,
-    name: "Wooden Bowl Set",
-    price: 149,
-    image: "https://images.unsplash.com/photo-1610650522265-9e6f8e1dd6a6?w=400&h=400&fit=crop&auto=format",
-  },
-]
+  { id: '1', name: 'Walnut Cutting Board', price: '$45', image: '/images/cutting-board-2.jpg', description: 'Handcrafted from rich walnut wood.' },
+  { id: '2', name: 'Oak Serving Tray', price: '$60', image: '/images/serving-board.jpg', description: 'Elegant and durable oak serving tray.' },
+  { id: '3', name: 'Wooden Bowl Set', price: '$75', image: '/images/bowl.jpg', description: 'Set of three artisanal wooden bowls.' },
+];
+
 
 const categories = [
-  {
-    name: "Cutting Boards",
-    image: "https://images.unsplash.com/photo-1544637985-a70ca2c21a9e?w=300&h=400&fit=crop&auto=format",
-  },
-  {
-    name: "Serving Trays",
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=400&fit=crop&auto=format",
-  },
-  {
-    name: "Bowls",
-    image: "https://images.unsplash.com/photo-1610650522265-9e6f8e1dd6a6?w=300&h=400&fit=crop&auto=format",
-  },
-]
+  { id: '1', name: 'Cutting Boards', image: '/images/cutting-board-1.jpg', description: 'Explore our collection of handmade cutting boards.' },
+  { id: '2', name: 'Serving Trays', image: '/images/serving-board.jpg', description: 'Discover beautifully crafted serving trays.' },
+  { id: '3', name: 'Bowls', image: '/images/bowl.jpg', description: 'Unique wooden bowls for every occasion.' },
+];
+
 
 export default function HomePage() {
+  
+  const tinyBase64Placeholder = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-stone-50 to-white">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1581079728702-ca0b81ac2990?w=1200&h=800&fit=crop&auto=format"
-            alt="Minimalist wooden workspace"
+            src="/images/hero.jpg"
+            alt="Minimalist wooden workspace background"
             fill
-            className="object-cover opacity-5"
+            sizes="100vw"
+            priority
+            className="object-cover"
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              target.srcset = "/placeholder-hero.svg"; 
+              target.src = "/placeholder-hero.svg";
+            }}
           />
         </div>
         <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
@@ -121,14 +111,18 @@ export default function HomePage() {
                       src={category.image}
                       alt={category.name}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      placeholder="empty"
                       onError={(e) => {
-                        e.currentTarget.src = "/placeholder.svg";
+                        const target = e.target as HTMLImageElement;
+                        target.srcset = "/placeholder.svg"; 
+                        target.src = "/placeholder.svg";
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <div className="absolute bottom-6 left-6">
-                      <h3 className="font-light text-2xl text-white">{category.name}</h3>
+                      <h3 className="font-light text-2xl text-white mb-1">{category.name}</h3>
                     </div>
                   </div>
                 </Card>
@@ -154,9 +148,13 @@ export default function HomePage() {
                       src={product.image}
                       alt={product.name}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      placeholder="empty"
                       onError={(e) => {
-                        e.currentTarget.src = "/placeholder.svg";
+                        const target = e.target as HTMLImageElement;
+                        target.srcset = "/placeholder.svg"; 
+                        target.src = "/placeholder.svg";
                       }}
                     />
                   </div>
@@ -164,7 +162,7 @@ export default function HomePage() {
                     <div className="flex justify-between items-start">
                       <div>
                         <h3 className="font-light text-xl mb-2 text-gray-900">{product.name}</h3>
-                        <p className="text-gray-600 font-light text-lg">{product.price} RON</p>
+                        <p className="text-gray-600 font-light text-lg">{product.price}</p>
                       </div>
                       <Button variant="ghost" size="sm" className="rounded-full p-2 hover:bg-stone-100">
                         <ArrowRight className="h-4 w-4" />

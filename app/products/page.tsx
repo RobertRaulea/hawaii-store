@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -14,60 +14,61 @@ import { Star, Filter, Search, Grid, List, ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
+
 const products = [
   {
     id: 1,
     name: "Walnut Cutting Board",
     price: 299,
-    image: "https://images.unsplash.com/photo-1544637985-a70ca2c21a9e?w=400&h=400&fit=crop&auto=format",
     category: "cutting-boards",
     woodType: "walnut",
     size: "large",
+    image: "/images/cutting-board-1.jpg",
   },
   {
     id: 2,
     name: "Oak Serving Tray",
     price: 199,
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop&auto=format",
     category: "serving-trays",
     woodType: "oak",
     size: "medium",
+    image: "/images/serving-board.jpg",
   },
   {
     id: 3,
     name: "Wooden Bowl Set",
     price: 149,
-    image: "https://images.unsplash.com/photo-1610650522265-9e6f8e1dd6a6?w=400&h=400&fit=crop&auto=format",
     category: "bowls",
     woodType: "oak",
     size: "medium",
+    image: "/images/bowl.jpg",
   },
   {
     id: 4,
     name: "Maple Spoons",
     price: 89,
-    image: "https://images.unsplash.com/photo-1599020792689-9ba07c76eb44?w=400&h=400&fit=crop&auto=format",
     category: "utensils",
     woodType: "maple",
     size: "small",
+    image: "/placeholder.svg",
   },
   {
     id: 5,
     name: "Beech Storage Box",
     price: 179,
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop&auto=format",
     category: "storage",
     woodType: "beech",
     size: "medium",
+    image: "/placeholder.svg",
   },
   {
     id: 6,
     name: "Ash Wood Vase",
     price: 129,
-    image: "https://images.unsplash.com/photo-1581079728702-ca0b81ac2990?w=400&h=400&fit=crop&auto=format",
     category: "decor",
     woodType: "ash",
     size: "small",
+    image: "/placeholder.svg",
   },
 ]
 
@@ -94,6 +95,7 @@ const sizes = [
   { id: "large", name: "Large" },
 ]
 
+
 export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
@@ -102,6 +104,7 @@ export default function ProductsPage() {
   const [priceRange, setPriceRange] = useState([0, 300])
   const [sortBy, setSortBy] = useState("popular")
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
+
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -268,35 +271,41 @@ export default function ProductsPage() {
 
         {/* Products Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {sortedProducts.map((product) => (
-            <Link key={product.id} href={`/products/${product.id}`}>
-              <Card className="group cursor-pointer overflow-hidden rounded-3xl shadow-modern hover-lift border-0">
-                <div className="relative h-80 overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={(e) => {
-                      e.currentTarget.src = "/placeholder.svg";
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-                <CardContent className="p-6">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-light text-xl mb-2 text-gray-900 group-hover:text-stone-700 transition-colors">{product.name}</h3>
-                      <p className="text-gray-600 font-light text-lg">{product.price} RON</p>
-                    </div>
-                    <div className="w-10 h-10 bg-stone-100 rounded-full flex items-center justify-center group-hover:bg-stone-900 group-hover:text-white transition-all duration-300">
+          {sortedProducts.map((product) => {
+            const tinyBase64Placeholder = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+            return (
+              <Link key={product.id} href={`/products/${product.id}`} passHref>
+                <Card className="group cursor-pointer overflow-hidden rounded-3xl shadow-modern hover-lift border-0 flex flex-col h-full">
+                  <div className="relative h-80 overflow-hidden">
+                    <Image
+                      src={product.image || "/placeholder.svg"}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      placeholder="empty"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.srcset = "/placeholder.svg"; 
+                        target.src = "/placeholder.svg";
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute bottom-4 right-4 w-10 h-10 bg-stone-100 rounded-full flex items-center justify-center group-hover:bg-stone-900 group-hover:text-white transition-all duration-300">
                       <ArrowRight className="h-4 w-4" />
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
+                  <CardContent className="p-6 flex-grow flex flex-col">
+                    <div className="flex-grow">
+                      <h3 className="font-light text-xl mb-2 text-gray-900 group-hover:text-stone-700 transition-colors">{product.name}</h3>
+                      <p className="text-gray-600 font-light text-lg mb-3">{product.price} RON</p>
+                      {/* Placeholder for star rating if you add it later */}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>
