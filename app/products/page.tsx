@@ -7,9 +7,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Slider } from "@/components/ui/slider"
-import { Star, Filter, Search, Grid, List } from "lucide-react"
+import { Star, Filter, Search, Grid, List, ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -225,50 +226,75 @@ export default function ProductsPage() {
   )
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        {/* Header */}
-        <div className="mb-16 text-center">
-          <h1 className="text-3xl font-light text-gray-900 mb-6">Products</h1>
-          <p className="text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">Handcrafted wooden pieces designed for modern living</p>
+    <div className="min-h-screen bg-gradient-to-br from-stone-50 to-white">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        {/* Breadcrumb */}
+        <div className="mb-8">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/" className="text-gray-600 hover:text-gray-900">Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage className="text-gray-900 font-light">Products</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
         </div>
 
-        {/* Simple Controls */}
-        <div className="flex justify-center mb-12">
-          <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-48 border-stone-200">
-              <SelectValue placeholder="Sort by" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="popular">Featured</SelectItem>
-              <SelectItem value="price-low">Price: Low to High</SelectItem>
-              <SelectItem value="price-high">Price: High to Low</SelectItem>
-              <SelectItem value="newest">Newest</SelectItem>
-            </SelectContent>
-          </Select>
+        {/* Header */}
+        <div className="mb-20 text-center">
+          <h1 className="text-4xl md:text-5xl font-light text-gray-900 mb-8">Our Products</h1>
+          <p className="text-gray-600 font-light max-w-3xl mx-auto leading-relaxed text-lg">Discover our complete collection of handcrafted wooden pieces, each designed with modern living in mind</p>
+        </div>
+
+        {/* Modern Controls */}
+        <div className="flex justify-center mb-16">
+          <Card className="glass-effect rounded-2xl p-2 shadow-modern border-0">
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="w-56 border-0 rounded-xl bg-transparent font-light">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent className="rounded-2xl border-0 shadow-modern">
+                <SelectItem value="popular" className="rounded-xl">Featured</SelectItem>
+                <SelectItem value="price-low" className="rounded-xl">Price: Low to High</SelectItem>
+                <SelectItem value="price-high" className="rounded-xl">Price: High to Low</SelectItem>
+                <SelectItem value="newest" className="rounded-xl">Newest</SelectItem>
+              </SelectContent>
+            </Select>
+          </Card>
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {sortedProducts.map((product) => (
             <Link key={product.id} href={`/products/${product.id}`}>
-              <div className="group cursor-pointer">
-                <div className="relative h-80 overflow-hidden mb-4">
+              <Card className="group cursor-pointer overflow-hidden rounded-3xl shadow-modern hover-lift border-0">
+                <div className="relative h-80 overflow-hidden">
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
-                    className="object-cover group-hover:opacity-90 transition-opacity duration-500"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                     onError={(e) => {
                       e.currentTarget.src = "/placeholder.svg";
                     }}
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-                <div className="text-center">
-                  <h3 className="font-light text-lg mb-2 text-gray-900">{product.name}</h3>
-                  <p className="text-gray-600 font-light">{product.price} RON</p>
-                </div>
-              </div>
+                <CardContent className="p-6">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h3 className="font-light text-xl mb-2 text-gray-900 group-hover:text-stone-700 transition-colors">{product.name}</h3>
+                      <p className="text-gray-600 font-light text-lg">{product.price} RON</p>
+                    </div>
+                    <div className="w-10 h-10 bg-stone-100 rounded-full flex items-center justify-center group-hover:bg-stone-900 group-hover:text-white transition-all duration-300">
+                      <ArrowRight className="h-4 w-4" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </Link>
           ))}
         </div>

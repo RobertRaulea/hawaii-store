@@ -23,7 +23,7 @@
     --border: 20 6% 90%;
     --input: 20 6% 90%;
     --ring: 24 10% 10%;
-    --radius: 0.25rem;
+    --radius: 0.75rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -69,5 +69,23 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-light;
+  }
+  
+  /* Modern design utilities */
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
+  }
+  
+  .shadow-modern {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+  
+  .hover-lift {
+    transition: all 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.12);
   }
 }

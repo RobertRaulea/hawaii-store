@@ -46,72 +46,92 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center bg-white">
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-stone-50 to-white">
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1581079728702-ca0b81ac2990?w=1200&h=800&fit=crop&auto=format"
             alt="Minimalist wooden workspace"
             fill
-            className="object-cover opacity-10"
+            className="object-cover opacity-5"
           />
         </div>
-        <div className="relative z-10 text-center max-w-3xl mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-light text-gray-900 mb-8 leading-tight">
-            Timeless
-            <span className="block font-normal">Wooden Design</span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-12 font-light leading-relaxed">
-            Minimalist wooden creations from Cristian, Sibiu, Romania
-          </p>
-          <Button size="lg" variant="outline" className="text-base px-12 py-3 font-light border-stone-300 hover:bg-stone-50">
-            Explore Collection
-          </Button>
+        <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
+          <div className="glass-effect rounded-3xl p-12 shadow-modern">
+            <h1 className="text-5xl md:text-7xl font-light text-gray-900 mb-8 leading-tight">
+              Timeless
+              <span className="block font-normal bg-gradient-to-r from-stone-600 to-stone-800 bg-clip-text text-transparent">Wooden Design</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-600 mb-12 font-light leading-relaxed">
+              Minimalist wooden creations from Cristian, Sibiu, Romania
+            </p>
+            <Button size="lg" className="text-base px-12 py-4 font-light rounded-2xl bg-stone-900 hover:bg-stone-800 text-white shadow-modern hover-lift">
+              Explore Collection
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-stone-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div>
-              <h3 className="text-lg font-light mb-3 text-gray-900">Sustainable</h3>
-              <p className="text-gray-600 font-light text-sm leading-relaxed">Responsibly sourced Romanian hardwood</p>
-            </div>
-            <div>
-              <h3 className="text-lg font-light mb-3 text-gray-900">Handcrafted</h3>
-              <p className="text-gray-600 font-light text-sm leading-relaxed">Each piece individually shaped and finished</p>
-            </div>
-            <div>
-              <h3 className="text-lg font-light mb-3 text-gray-900">Timeless</h3>
-              <p className="text-gray-600 font-light text-sm leading-relaxed">Minimalist design for modern living</p>
-            </div>
+      <section className="py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-4">Crafted with Purpose</h2>
+            <p className="text-gray-600 font-light text-lg max-w-2xl mx-auto">Every piece embodies our commitment to quality, sustainability, and timeless design</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="glass-effect rounded-2xl p-8 text-center hover-lift shadow-modern border-0">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Leaf className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-light mb-4 text-gray-900">Sustainable</h3>
+              <p className="text-gray-600 font-light leading-relaxed">Responsibly sourced Romanian hardwood from certified sustainable forests</p>
+            </Card>
+            <Card className="glass-effect rounded-2xl p-8 text-center hover-lift shadow-modern border-0">
+              <div className="w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Award className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-light mb-4 text-gray-900">Handcrafted</h3>
+              <p className="text-gray-600 font-light leading-relaxed">Each piece individually shaped and finished by skilled Romanian artisans</p>
+            </Card>
+            <Card className="glass-effect rounded-2xl p-8 text-center hover-lift shadow-modern border-0">
+              <div className="w-16 h-16 bg-gradient-to-br from-stone-400 to-stone-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Star className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-light mb-4 text-gray-900">Timeless</h3>
+              <p className="text-gray-600 font-light leading-relaxed">Minimalist design principles for modern living spaces</p>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Categories Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl font-light text-gray-900 mb-8">Collections</h2>
+      <section className="py-32 bg-gradient-to-b from-stone-50 to-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-6">Collections</h2>
+            <p className="text-gray-600 font-light text-lg max-w-2xl mx-auto">Discover our carefully curated selection of handcrafted wooden pieces</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {categories.map((category, index) => (
               <Link key={index} href={`/products?category=${category.name.toLowerCase().replace(" ", "-")}`}>
-                <div className="group cursor-pointer">
-                  <div className="relative h-80 overflow-hidden mb-4">
+                <Card className="group cursor-pointer overflow-hidden rounded-3xl shadow-modern hover-lift border-0">
+                  <div className="relative h-96 overflow-hidden">
                     <Image
                       src={category.image}
                       alt={category.name}
                       fill
-                      className="object-cover group-hover:opacity-90 transition-opacity duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
                       onError={(e) => {
                         e.currentTarget.src = "/placeholder.svg";
                       }}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute bottom-6 left-6">
+                      <h3 className="font-light text-2xl text-white">{category.name}</h3>
+                    </div>
                   </div>
-                  <h3 className="font-light text-lg text-center text-gray-900">{category.name}</h3>
-                </div>
+                </Card>
               </Link>
             ))}
           </div>
@@ -119,31 +139,39 @@ export default function HomePage() {
       </section>
 
       {/* Featured Products */}
-      <section className="py-24 bg-stone-50">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl font-light text-gray-900 mb-8">Featured</h2>
+      <section className="py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-6">Featured Products</h2>
+            <p className="text-gray-600 font-light text-lg max-w-2xl mx-auto">Handpicked favorites showcasing our finest craftsmanship</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {featuredProducts.map((product) => (
               <Link key={product.id} href={`/products/${product.id}`}>
-                <div className="group cursor-pointer">
-                  <div className="relative h-80 overflow-hidden mb-6">
+                <Card className="group cursor-pointer overflow-hidden rounded-3xl shadow-modern hover-lift border-0">
+                  <div className="relative h-80 overflow-hidden">
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
-                      className="object-cover group-hover:opacity-90 transition-opacity duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
                       onError={(e) => {
                         e.currentTarget.src = "/placeholder.svg";
                       }}
                     />
                   </div>
-                  <div className="text-center">
-                    <h3 className="font-light text-lg mb-2 text-gray-900">{product.name}</h3>
-                    <p className="text-gray-600 font-light">{product.price} RON</p>
-                  </div>
-                </div>
+                  <CardContent className="p-6">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h3 className="font-light text-xl mb-2 text-gray-900">{product.name}</h3>
+                        <p className="text-gray-600 font-light text-lg">{product.price} RON</p>
+                      </div>
+                      <Button variant="ghost" size="sm" className="rounded-full p-2 hover:bg-stone-100">
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
               </Link>
             ))}
           </div>
@@ -151,19 +179,23 @@ export default function HomePage() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <h2 className="text-xl font-light text-gray-900 mb-6">Stay Informed</h2>
-          <p className="text-gray-600 font-light mb-12 leading-relaxed">Receive updates on new collections and craftsmanship insights</p>
-          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Email address"
-              className="flex-1 px-4 py-3 border border-gray-200 focus:outline-none focus:border-stone-400 font-light"
-            />
-            <Button size="lg" variant="outline" className="px-8 font-light border-stone-300 hover:bg-stone-50">
-              Subscribe
-            </Button>
+      <section className="py-32 bg-gradient-to-br from-stone-900 to-stone-800">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <div className="glass-effect rounded-3xl p-12 shadow-modern border border-white/10">
+            <h2 className="text-3xl md:text-4xl font-light text-white mb-6">Stay Connected</h2>
+            <p className="text-stone-200 font-light mb-12 leading-relaxed text-lg max-w-2xl mx-auto">
+              Be the first to discover new collections and receive insights into our craftsmanship process
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                className="flex-1 px-6 py-4 rounded-2xl border-0 bg-white/10 backdrop-blur-sm text-white placeholder:text-stone-300 focus:outline-none focus:ring-2 focus:ring-white/20 font-light"
+              />
+              <Button size="lg" className="px-8 py-4 font-light rounded-2xl bg-white text-stone-900 hover:bg-stone-100 shadow-modern">
+                Subscribe
+              </Button>
+            </div>
           </div>
         </div>
       </section>

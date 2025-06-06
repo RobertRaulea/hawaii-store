@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Star, Heart, Share2, ShoppingCart, Minus, Plus, Truck, Shield, RotateCcw } from "lucide-react"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { Star, Heart, Share2, ShoppingCart, Minus, Plus, Truck, Shield, RotateCcw, Award } from "lucide-react"
 import Image from "next/image"
 
 const product = {
@@ -86,26 +87,47 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <div className="min-h-screen bg-gradient-to-br from-white to-stone-50">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        {/* Breadcrumb */}
+        <div className="mb-12">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/" className="text-gray-600 hover:text-gray-900">Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/products" className="text-gray-600 hover:text-gray-900">Products</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage className="text-gray-900 font-light">{product.name}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
           {/* Product Images */}
-          <div className="space-y-6">
-            <div className="relative aspect-square overflow-hidden bg-stone-50">
-              <Image
-                src={product.images[selectedImage] || "/placeholder.svg"}
-                alt={product.name}
-                fill
-                className="object-cover"
-              />
-            </div>
+          <div className="space-y-8">
+            <Card className="overflow-hidden rounded-3xl shadow-modern border-0">
+              <div className="relative aspect-square bg-stone-50">
+                <Image
+                  src={product.images[selectedImage] || "/placeholder.svg"}
+                  alt={product.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </Card>
             <div className="grid grid-cols-3 gap-4">
               {product.images.map((image, index) => (
                 <button
                   key={index}
                   onClick={() => setSelectedImage(index)}
-                  className={`relative aspect-square overflow-hidden border ${
-                    selectedImage === index ? "border-stone-400" : "border-stone-200"
+                  className={`relative aspect-square overflow-hidden rounded-2xl border-2 transition-all duration-300 ${
+                    selectedImage === index ? "border-stone-400 shadow-modern" : "border-stone-200 hover:border-stone-300"
                   }`}
                 >
                   <Image
@@ -120,43 +142,56 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Product Info */}
-          <div className="space-y-8">
-            <div>
-              <h1 className="text-2xl font-light text-gray-900 mb-6">{product.name}</h1>
-              <div className="mb-8">
-                <span className="text-2xl font-light text-gray-900">{product.price} RON</span>
+          <div className="space-y-10">
+            <div className="space-y-6">
+              <h1 className="text-3xl md:text-4xl font-light text-gray-900">{product.name}</h1>
+              <div className="flex items-center space-x-4">
+                <span className="text-3xl font-light text-gray-900">{product.price} RON</span>
+                <Badge className="bg-green-100 text-green-800 rounded-full px-3 py-1 font-light">In Stock</Badge>
               </div>
             </div>
 
-            <p className="text-gray-600 font-light leading-relaxed">{product.description}</p>
+            <Card className="glass-effect rounded-2xl p-6 shadow-modern border-0">
+              <p className="text-gray-600 font-light leading-relaxed text-lg">{product.description}</p>
+            </Card>
 
             {/* Features */}
             <div>
-              <h3 className="font-light text-gray-900 mb-4">Details</h3>
-              <ul className="space-y-3">
-                {product.features.map((feature, index) => (
-                  <li key={index} className="text-gray-600 font-light text-sm">
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="font-light text-xl text-gray-900 mb-6">Product Details</h3>
+              <Card className="glass-effect rounded-2xl p-6 shadow-modern border-0">
+                <ul className="space-y-4">
+                  {product.features.map((feature, index) => (
+                    <li key={index} className="flex items-center text-gray-600 font-light">
+                      <div className="w-2 h-2 bg-stone-400 rounded-full mr-4 flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
             </div>
 
 
             {/* Quantity and Add to Cart */}
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div>
-                <div className="flex items-center space-x-4 mb-4">
-                  <Button variant="outline" size="sm" onClick={() => handleQuantityChange(-1)} disabled={quantity <= 1} className="border-stone-300">
+                <Label className="text-lg font-light text-gray-900 mb-4 block">Quantity</Label>
+                <div className="flex items-center space-x-6 mb-4">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={() => handleQuantityChange(-1)} 
+                    disabled={quantity <= 1} 
+                    className="rounded-full w-12 h-12 border-stone-300 hover:bg-stone-100"
+                  >
                     <Minus className="h-4 w-4" />
                   </Button>
-                  <span className="text-lg font-light w-8 text-center">{quantity}</span>
+                  <span className="text-2xl font-light w-12 text-center">{quantity}</span>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => handleQuantityChange(1)}
                     disabled={quantity >= product.stockCount}
-                    className="border-stone-300"
+                    className="rounded-full w-12 h-12 border-stone-300 hover:bg-stone-100"
                   >
                     <Plus className="h-4 w-4" />
                   </Button>
@@ -164,74 +199,130 @@ export default function ProductDetailPage() {
                 <p className="text-sm text-gray-500 font-light">{product.stockCount} pieces available</p>
               </div>
 
-              <Button size="lg" variant="outline" className="w-full font-light border-stone-300 hover:bg-stone-50" onClick={handleAddToCart}>
-                Add to Cart
-              </Button>
+              <div className="space-y-4">
+                <Button 
+                  size="lg" 
+                  className="w-full font-light rounded-2xl bg-stone-900 hover:bg-stone-800 text-white py-4 text-lg shadow-modern hover-lift" 
+                  onClick={handleAddToCart}
+                >
+                  <ShoppingCart className="mr-3 h-5 w-5" />
+                  Add to Cart
+                </Button>
+                <div className="flex space-x-3">
+                  <Button variant="outline" size="lg" className="flex-1 rounded-2xl border-stone-300 hover:bg-stone-50">
+                    <Heart className="h-5 w-5" />
+                  </Button>
+                  <Button variant="outline" size="lg" className="flex-1 rounded-2xl border-stone-300 hover:bg-stone-50">
+                    <Share2 className="h-5 w-5" />
+                  </Button>
+                </div>
+              </div>
             </div>
 
             {/* Shipping Info */}
-            <div className="border-t border-stone-100 pt-8">
-              <div className="space-y-3 text-sm text-gray-600 font-light">
-                <p>Free shipping within Romania</p>
-                <p>Handcrafted to order</p>
-                <p>14-day return policy</p>
+            <Card className="glass-effect rounded-2xl p-6 shadow-modern border-0">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                    <Truck className="h-5 w-5 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="font-light text-sm text-gray-900">Free Shipping</p>
+                    <p className="text-xs text-gray-500">Within Romania</p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center">
+                    <Award className="h-5 w-5 text-amber-600" />
+                  </div>
+                  <div>
+                    <p className="font-light text-sm text-gray-900">Handcrafted</p>
+                    <p className="text-xs text-gray-500">Made to order</p>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <RotateCcw className="h-5 w-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="font-light text-sm text-gray-900">Easy Returns</p>
+                    <p className="text-xs text-gray-500">14-day policy</p>
+                  </div>
+                </div>
               </div>
-            </div>
+            </Card>
           </div>
         </div>
 
         {/* Product Details Tabs */}
-        <div className="mt-24">
+        <div className="mt-32">
           <Tabs defaultValue="details" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="details">Specifications</TabsTrigger>
-              <TabsTrigger value="care">Care</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 glass-effect rounded-2xl p-2 shadow-modern border-0">
+              <TabsTrigger value="details" className="rounded-xl font-light">Specifications</TabsTrigger>
+              <TabsTrigger value="care" className="rounded-xl font-light">Care Instructions</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="details" className="mt-12">
-              <div className="max-w-2xl">
-                <dl className="space-y-4">
-                  <div className="flex justify-between border-b border-stone-100 pb-2">
-                    <dt className="text-gray-600 font-light">Dimensions</dt>
-                    <dd className="font-light">{product.specifications.dimensions}</dd>
-                  </div>
-                  <div className="flex justify-between border-b border-stone-100 pb-2">
-                    <dt className="text-gray-600 font-light">Weight</dt>
-                    <dd className="font-light">{product.specifications.weight}</dd>
-                  </div>
-                  <div className="flex justify-between border-b border-stone-100 pb-2">
-                    <dt className="text-gray-600 font-light">Material</dt>
-                    <dd className="font-light">{product.specifications.material}</dd>
-                  </div>
-                  <div className="flex justify-between border-b border-stone-100 pb-2">
-                    <dt className="text-gray-600 font-light">Finish</dt>
-                    <dd className="font-light">{product.specifications.finish}</dd>
-                  </div>
-                </dl>
-              </div>
+            <TabsContent value="details" className="mt-8">
+              <Card className="glass-effect rounded-2xl p-8 shadow-modern border-0">
+                <div className="max-w-3xl">
+                  <h3 className="text-2xl font-light text-gray-900 mb-8">Product Specifications</h3>
+                  <dl className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <dt className="text-gray-600 font-light text-sm uppercase tracking-wide">Dimensions</dt>
+                      <dd className="font-light text-lg text-gray-900">{product.specifications.dimensions}</dd>
+                    </div>
+                    <div className="space-y-2">
+                      <dt className="text-gray-600 font-light text-sm uppercase tracking-wide">Weight</dt>
+                      <dd className="font-light text-lg text-gray-900">{product.specifications.weight}</dd>
+                    </div>
+                    <div className="space-y-2">
+                      <dt className="text-gray-600 font-light text-sm uppercase tracking-wide">Material</dt>
+                      <dd className="font-light text-lg text-gray-900">{product.specifications.material}</dd>
+                    </div>
+                    <div className="space-y-2">
+                      <dt className="text-gray-600 font-light text-sm uppercase tracking-wide">Finish</dt>
+                      <dd className="font-light text-lg text-gray-900">{product.specifications.finish}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </Card>
             </TabsContent>
 
-            <TabsContent value="care" className="mt-12">
-              <div className="max-w-2xl space-y-6">
-                <div>
-                  <h4 className="font-light text-gray-900 mb-3">Daily Care</h4>
-                  <p className="text-gray-600 font-light text-sm leading-relaxed">
-                    Wash with warm soapy water and dry immediately. Never soak or place in dishwasher.
-                  </p>
+            <TabsContent value="care" className="mt-8">
+              <Card className="glass-effect rounded-2xl p-8 shadow-modern border-0">
+                <div className="max-w-3xl">
+                  <h3 className="text-2xl font-light text-gray-900 mb-8">Care Instructions</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="space-y-4">
+                      <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                        <span className="text-blue-600 font-semibold">1</span>
+                      </div>
+                      <h4 className="font-light text-lg text-gray-900">Daily Care</h4>
+                      <p className="text-gray-600 font-light leading-relaxed">
+                        Wash with warm soapy water and dry immediately. Never soak or place in dishwasher.
+                      </p>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center">
+                        <span className="text-green-600 font-semibold">2</span>
+                      </div>
+                      <h4 className="font-light text-lg text-gray-900">Monthly Maintenance</h4>
+                      <p className="text-gray-600 font-light leading-relaxed">
+                        Apply natural oil monthly to maintain the wood's beauty and prevent cracking.
+                      </p>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
+                        <span className="text-amber-600 font-semibold">3</span>
+                      </div>
+                      <h4 className="font-light text-lg text-gray-900">Storage</h4>
+                      <p className="text-gray-600 font-light leading-relaxed">
+                        Store in a dry place with good air circulation to prevent warping.
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-light text-gray-900 mb-3">Monthly Maintenance</h4>
-                  <p className="text-gray-600 font-light text-sm leading-relaxed">
-                    Apply natural oil monthly to maintain the wood's beauty and prevent cracking.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-light text-gray-900 mb-3">Storage</h4>
-                  <p className="text-gray-600 font-light text-sm leading-relaxed">
-                    Store in a dry place with good air circulation to prevent warping.
-                  </p>
-                </div>
-              </div>
+              </Card>
             </TabsContent>
 
           </Tabs>

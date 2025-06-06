@@ -20,39 +20,35 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("")
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-stone-100 bg-white">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex h-36 items-center justify-between">
-          {/* Left Navigation */}
-          <div className="flex items-center space-x-8 flex-1">
-            <Link href="/products" className="text-gray-600 hover:text-gray-900 font-light text-sm">
-              Products
-            </Link>
-            <Link href="/about" className="text-gray-600 hover:text-gray-900 font-light text-sm">
-              About
-            </Link>
-          </div>
-
-          {/* Center Logo */}
-          <Link href="/" className="flex items-center">
-            <Image 
-              src="/hawaii-logo.svg" 
-              alt="Hawaii Woodworks Logo" 
-              width={250} 
-              height={250}
-              className="w-64 h-64"
-            />
+    <header className="sticky top-0 z-50 w-full glass-effect border-b border-white/20 backdrop-blur-lg">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex h-20 items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-3">
+            <div className="w-12 h-12 bg-gradient-to-br from-stone-800 to-stone-900 rounded-2xl flex items-center justify-center shadow-modern">
+              <span className="text-white font-light text-lg">HW</span>
+            </div>
+            <span className="font-light text-2xl text-gray-900 hidden sm:block">Hawaii Woodworks</span>
           </Link>
 
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-12">
+            <Link href="/products" className="text-gray-600 hover:text-gray-900 font-light text-sm transition-colors">
+              Products
+            </Link>
+            <Link href="/about" className="text-gray-600 hover:text-gray-900 font-light text-sm transition-colors">
+              About
+            </Link>
+          </nav>
+
           {/* Right Actions */}
-          <div className="flex items-center space-x-6 flex-1 justify-end">
-            
+          <div className="flex items-center space-x-4">
             {/* Cart */}
             <Link href="/cart">
-              <Button variant="ghost" size="sm" className="relative p-0">
+              <Button variant="ghost" size="sm" className="relative rounded-xl hover:bg-stone-100 p-3">
                 <ShoppingCart className="h-5 w-5 text-gray-600" />
                 {cartItemCount > 0 && (
-                  <Badge className="absolute -top-2 -right-2 h-4 w-4 rounded-full p-0 flex items-center justify-center text-xs bg-stone-900">
+                  <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-gradient-to-r from-stone-800 to-stone-900 text-white shadow-modern">
                     {cartItemCount}
                   </Badge>
                 )}
@@ -60,32 +56,32 @@ export default function Header() {
             </Link>
 
             {/* User Menu */}
-            <Button variant="ghost" size="sm" className="p-0">
+            <Button variant="ghost" size="sm" className="rounded-xl hover:bg-stone-100 p-3">
               <User className="h-5 w-5 text-gray-600" />
             </Button>
 
             {/* Mobile Menu */}
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="md:hidden p-0">
+                <Button variant="ghost" size="sm" className="md:hidden rounded-xl hover:bg-stone-100 p-3">
                   <Menu className="h-5 w-5 text-gray-600" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-64">
-                <SheetHeader>
-                  <SheetTitle className="font-light">Menu</SheetTitle>
+              <SheetContent side="right" className="w-80 rounded-l-3xl border-0 shadow-modern">
+                <SheetHeader className="pb-6">
+                  <SheetTitle className="font-light text-2xl text-left">Menu</SheetTitle>
                 </SheetHeader>
-                <nav className="flex flex-col space-y-6 mt-8">
-                  <Link href="/products" className="text-gray-600 hover:text-gray-900 font-light">
+                <nav className="flex flex-col space-y-1">
+                  <Link href="/products" className="px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-stone-50 rounded-2xl font-light transition-colors">
                     Products
                   </Link>
-                  <Link href="/about" className="text-gray-600 hover:text-gray-900 font-light">
+                  <Link href="/about" className="px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-stone-50 rounded-2xl font-light transition-colors">
                     About
                   </Link>
-                  <Link href="/cart" className="text-gray-600 hover:text-gray-900 font-light">
+                  <Link href="/cart" className="px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-stone-50 rounded-2xl font-light transition-colors">
                     Cart
                   </Link>
-                  <Link href="/account" className="text-gray-600 hover:text-gray-900 font-light">
+                  <Link href="/account" className="px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-stone-50 rounded-2xl font-light transition-colors">
                     Account
                   </Link>
                 </nav>

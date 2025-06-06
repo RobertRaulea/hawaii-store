@@ -79,7 +79,7 @@ export default function CartPage() {
 
   const discountAmount = appliedDiscount ? (subtotal * appliedDiscount.amount) / 100 : 0
   const discountedSubtotal = subtotal - discountAmount
-  const shipping = discountedSubtotal >= 150 ? 0 : 12.99
+  const shipping = discountedSubtotal >= 500 ? 0 : 25
   const tax = discountedSubtotal * 0.08 // 8% tax
   const total = discountedSubtotal + shipping + tax
 
